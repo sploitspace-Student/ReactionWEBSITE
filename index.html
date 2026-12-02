@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KINETA — Interactive Motion &amp; Kinetic Web Studio</title>
+  <meta
+    name="description"
+    content="Showcase website interaktif dengan GSAP ScrollTrigger word-by-word reveal, Motion card entrance & hover spring, serta Lenis smooth scroll."
+  />
+
+  <!-- Google Fonts: Syne (Display), Plus Jakarta Sans (Body), JetBrains Mono (Tech Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lenis Official Stylesheet -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.29/dist/lenis.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar (driven by GSAP ScrollTrigger) -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Subtle Background Grid & Ambient Orbs -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="bg-orb bg-orb--lime"></div>
+    <div class="bg-orb bg-orb--ember"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-lenis-link>
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span class="brand__name">KINETA</span>
+        <span class="brand__sup">®26</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="#manifesto" class="nav-link" data-lenis-link>Filosofi</a>
+        <a href="#layanan" class="nav-link" data-lenis-link>Layanan</a>
+        <a href="#karya" class="nav-link" data-lenis-link>Karya</a>
+        <a href="#teknologi" class="nav-link" data-lenis-link>Teknologi</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="stack-pill" title="Engine animasi aktif">
+          <span class="stack-pill__pulse"></span>
+          <span>GSAP · Motion · Lenis</span>
+        </span>
+        <a href="#kontak" class="btn btn--sm btn--primary motion-btn" data-lenis-link>
+          <span>Mulai Proyek</span>
+          <svg class="btn__icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 11.5L11.5 2.5M11.5 2.5H4.5M11.5 2.5V9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="hero section">
+      <div class="container hero__inner">
+        <div class="hero__eyebrow">
+          <span class="eyebrow-tag">
+            <span class="eyebrow-tag__dot"></span>
+            INTERACTIVE WEB EXPERIENCE
+          </span>
+          <span class="eyebrow-meta">JAKARTA, ID — 60 FPS SMOOTH</span>
+        </div>
+
+        <h1 class="hero__title" data-hero-words>
+          Merancang Website yang Terasa Hidup di Setiap Guliran.
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__desc">
+            Eksplorasi antarmuka modern yang memadukan presisi <strong>GSAP ScrollTrigger</strong>
+            untuk tipografi kinetik per kata, fisika pegas <strong>Motion</strong> pada setiap kartu,
+            serta inersia lembut dari <strong>Lenis Smooth Scroll</strong>.
+          </p>
+
+          <div class="hero__cta">
+            <a href="#layanan" class="btn btn--primary motion-btn" data-lenis-link>
+              <span>Jelajahi Animasi</span>
+              <svg class="btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <a href="#karya" class="btn btn--ghost motion-btn" data-lenis-link>
+              <span>Lihat Karya</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__metrics">
+          <div class="metric-item">
+            <span class="metric-item__label">SCROLL ENGINE</span>
+            <span class="metric-item__value">Lenis Smooth</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-item__label">WORD REVEAL</span>
+            <span class="metric-item__value">GSAP + ScrollTrigger</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-item__label">CARD PHYSICS</span>
+            <span class="metric-item__value">Motion Spring</span>
+          </div>
+          <div class="metric-item hero__scroll-cue">
+            <span class="scroll-cue__line"></span>
+            <span class="metric-item__label">SCROLL KE BAWAH</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MANIFESTO (GSAP WORD-BY-WORD SCROLL) ==================== -->
+    <section class="manifesto section" id="manifesto">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01 / FILOSOFI GERAK</span>
+          <h2 class="section-title" data-split-words>
+            Setiap Kata Muncul Presisi Mengikuti Ritme Scroll Anda
+          </h2>
+        </div>
+
+        <div class="manifesto__stage">
+          <p class="manifesto__text" data-scrub-words>
+            Animasi bukan sekadar hiasan visual. Gerakan yang dirancang dengan tepat memandu fokus mata, memperjelas hierarki informasi, dan menciptakan rasa responsif yang membuat pengunjung betah mengeksplorasi setiap detail halaman.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== LAYANAN (MOTION INVIEW & HOVER CARDS) ==================== -->
+    <section class="services section" id="layanan">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="section-index">02 / KAPABILITAS &amp; INTERAKSI</span>
+            <h2 class="section-title" data-split-words>
+              Kartu Interaktif dengan Fisika Pegas dari Motion
+            </h2>
+          </div>
+          <p class="section-sub">
+            Arahkan kursor ke setiap kartu untuk merasakan respons spring dari
+            <code>Motion.hover()</code> dan transisi masuk otomatis dari
+            <code>Motion.inView()</code>.
+          </p>
+        </div>
+
+        <div class="cards-grid" data-motion-grid>
+          <!-- Card 1 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article class="feature-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="feature-card__top">
+                <span class="card-num">01</span>
+                <div class="card-icon" data-hover-icon aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 17L10 11L14 15L20 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M15 7H20V12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="feature-card__title">Tipografi Kinetik</h3>
+              <p class="feature-card__desc">
+                Judul dipecah otomatis per kata dan dimunculkan dari garis dasar dengan GSAP ScrollTrigger yang sinkron penuh dengan posisi scroll.
+              </p>
+              <div class="feature-card__footer">
+                <span class="chip">GSAP 3</span>
+                <span class="chip">ScrollTrigger</span>
+                <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article class="feature-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="feature-card__top">
+                <span class="card-num">02</span>
+                <div class="card-icon" data-hover-icon aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/>
+                    <circle cx="12" cy="12" r="3" fill="currentColor"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="feature-card__title">Spring Micro-Interactions</h3>
+              <p class="feature-card__desc">
+                Efek masuk dan hover kartu menggunakan simulasi pegas alami dari Motion, memberi sensasi elastis tanpa terasa kaku atau berlebihan.
+              </p>
+              <div class="feature-card__footer">
+                <span class="chip">Motion</span>
+                <span class="chip">Spring</span>
+                <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article class="feature-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="feature-card__top">
+                <span class="card-num">03</span>
+                <div class="card-icon" data-hover-icon aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3V21M12 21L7 16M12 21L17 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="feature-card__title">Inertial Smooth Scroll</h3>
+              <p class="feature-card__desc">
+                Lenis menggantikan scroll patah-patah bawaan browser dengan pergerakan halus yang terhubung langsung ke ticker internal GSAP.
+              </p>
+              <div class="feature-card__footer">
+                <span class="chip">Lenis</span>
+                <span class="chip">RAF Sync</span>
+                <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article class="feature-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="feature-card__top">
+                <span class="card-num">04</span>
+                <div class="card-icon" data-hover-icon aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2L20 7V17L12 22L4 17V7L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M12 22V12M12 12L20 7M12 12L4 7" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="feature-card__title">Sistem Desain Modular</h3>
+              <p class="feature-card__desc">
+                Skala tipografi responsif, token warna kontras tinggi, dan grid adaptif memastikan tampilan tetap tajam di desktop maupun mobile.
+              </p>
+              <div class="feature-card__footer">
+                <span class="chip">CSS Grid</span>
+                <span class="chip">Responsive</span>
+                <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article class="feature-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="feature-card__top">
+                <span class="card-num">05</span>
+                <div class="card-icon" data-hover-icon aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M13 2L4 14H12L11 22L20 10H12L13 2Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="feature-card__title">Performa GPU 60 FPS</h3>
+              <p class="feature-card__desc">
+                Hanya menganimasikan properti <code>transform</code> dan <code>opacity</code> untuk menghindari layout thrashing dan menjaga frame rate stabil.
+              </p>
+              <div class="feature-card__footer">
+                <span class="chip">Compositor</span>
+                <span class="chip">Zero Lag</span>
+                <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article class="feature-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <div class="feature-card__top">
+                <span class="card-num">06</span>
+                <div class="card-icon" data-hover-icon aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+                    <path d="M8.5 12.5L10.8 14.8L15.8 9.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+              </div>
+              <h3 class="feature-card__title">Aksesibel &amp; Adaptif</h3>
+              <p class="feature-card__desc">
+                Otomatis menghormati preferensi <code>prefers-reduced-motion</code> dan mengisolasi hover agar tidak menempel di perangkat layar sentuh.
+              </p>
+              <div class="feature-card__footer">
+                <span class="chip">A11y Ready</span>
+                <span class="chip">Touch Safe</span>
+                <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KARYA PILIHAN (SHOWCASE CARDS) ==================== -->
+    <section class="projects section" id="karya">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div>
+            <span class="section-index">03 / KARYA PILIHAN</span>
+            <h2 class="section-title" data-split-words>
+              Eksplorasi Visual dan Gerakan dalam Produk Nyata
+            </h2>
+          </div>
+          <p class="section-sub">
+            Klik salah satu kartu karya untuk melihat detail konsep animasi. Saat modal terbuka, Lenis otomatis dijeda agar fokus tetap terjaga.
+          </p>
+        </div>
+
+        <div class="projects-grid" data-motion-grid>
+          <!-- Project 1 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article
+              class="project-card"
+              data-motion-project-card
+              data-project-id="aether"
+              tabindex="0"
+              role="button"
+              aria-label="Lihat detail proyek Aether Audio"
+            >
+              <div class="project-card__media">
+                <div class="project-art project-art--aether" data-hover-art>
+                  <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="gAether" cx="30%" cy="30%" r="80%">
+                        <stop offset="0%" stop-color="#D9FF54" stop-opacity="0.45"/>
+                        <stop offset="55%" stop-color="#1E293B" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+                      </radialGradient>
+                    </defs>
+                    <rect width="480" height="300" fill="url(#gAether)"/>
+                    <circle cx="240" cy="150" r="105" stroke="#D9FF54" stroke-opacity="0.3" stroke-width="1"/>
+                    <circle cx="240" cy="150" r="72" stroke="#D9FF54" stroke-opacity="0.6" stroke-width="1.2"/>
+                    <circle cx="240" cy="150" r="38" fill="#D9FF54" fill-opacity="0.16" stroke="#D9FF54" stroke-width="1.5"/>
+                    <path d="M60 150C110 150 120 95 165 95C210 95 220 205 265 205C310 205 320 110 365 110C395 110 410 150 430 150" stroke="#F5F4F0" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="project-card__badge">AUDIO TECH · 2026</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__meta">
+                  <h3 class="project-card__title">Aether Acoustics</h3>
+                  <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+                </div>
+                <p class="project-card__desc">
+                  Landing page flagship headphone spasial dengan sinkronisasi gelombang suara dan reveal teks per kata.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 2 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article
+              class="project-card"
+              data-motion-project-card
+              data-project-id="solaris"
+              tabindex="0"
+              role="button"
+              aria-label="Lihat detail proyek Solaris Mobility"
+            >
+              <div class="project-card__media">
+                <div class="project-art project-art--solaris" data-hover-art>
+                  <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="gSolaris" cx="72%" cy="28%" r="80%">
+                        <stop offset="0%" stop-color="#FF6B35" stop-opacity="0.55"/>
+                        <stop offset="55%" stop-color="#27171A" stop-opacity="0.5"/>
+                        <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+                      </radialGradient>
+                    </defs>
+                    <rect width="480" height="300" fill="url(#gSolaris)"/>
+                    <path d="M40 230L185 85H430" stroke="#FF6B35" stroke-width="2" stroke-opacity="0.7"/>
+                    <path d="M90 250L220 120H440" stroke="#F5F4F0" stroke-width="1.2" stroke-opacity="0.4"/>
+                    <rect x="195" y="102" width="90" height="90" rx="18" transform="rotate(15 195 102)" stroke="#FF6B35" stroke-width="1.6" fill="#FF6B35" fill-opacity="0.12"/>
+                    <circle cx="335" cy="90" r="24" fill="#FF6B35" fill-opacity="0.25" stroke="#FF6B35"/>
+                  </svg>
+                </div>
+                <span class="project-card__badge">EV CONCEPT · 2026</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__meta">
+                  <h3 class="project-card__title">Solaris Mobility</h3>
+                  <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+                </div>
+                <p class="project-card__desc">
+                  Pengalaman storytelling kendaraan listrik menggunakan Lenis smooth scroll dan kartu spesifikasi bertenaga Motion.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 3 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article
+              class="project-card"
+              data-motion-project-card
+              data-project-id="monolith"
+              tabindex="0"
+              role="button"
+              aria-label="Lihat detail proyek Monolith Architecture"
+            >
+              <div class="project-card__media">
+                <div class="project-art project-art--monolith" data-hover-art>
+                  <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="gMono" x1="0" y1="0" x2="480" y2="300" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#1E1B4B"/>
+                        <stop offset="50%" stop-color="#111118"/>
+                        <stop offset="100%" stop-color="#09090B"/>
+                      </linearGradient>
+                    </defs>
+                    <rect width="480" height="300" fill="url(#gMono)"/>
+                    <rect x="88" y="62" width="76" height="176" stroke="#A5B4FC" stroke-opacity="0.55" fill="#A5B4FC" fill-opacity="0.08"/>
+                    <rect x="192" y="42" width="96" height="216" stroke="#F5F4F0" stroke-opacity="0.7" fill="#F5F4F0" fill-opacity="0.06"/>
+                    <rect x="316" y="88" width="76" height="150" stroke="#D9FF54" stroke-opacity="0.55" fill="#D9FF54" fill-opacity="0.08"/>
+                    <line x1="40" y1="238" x2="440" y2="238" stroke="#F5F4F0" stroke-opacity="0.25"/>
+                  </svg>
+                </div>
+                <span class="project-card__badge">ARCHITECTURE · 2025</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__meta">
+                  <h3 class="project-card__title">Monolith Studio</h3>
+                  <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+                </div>
+                <p class="project-card__desc">
+                  Portofolio firma arsitektur brutalist dengan ritme editorial ketat, transisi galeri presisi, dan judul kinetik.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Project 4 -->
+          <div class="card-slot" data-motion-card-slot>
+            <article
+              class="project-card"
+              data-motion-project-card
+              data-project-id="verve"
+              tabindex="0"
+              role="button"
+              aria-label="Lihat detail proyek Verve Fintech"
+            >
+              <div class="project-card__media">
+                <div class="project-art project-art--verve" data-hover-art>
+                  <svg viewBox="0 0 480 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                      <radialGradient id="gVerve" cx="50%" cy="50%" r="75%">
+                        <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.4"/>
+                        <stop offset="60%" stop-color="#0F172A" stop-opacity="0.6"/>
+                        <stop offset="100%" stop-color="#09090B" stop-opacity="1"/>
+                      </radialGradient>
+                    </defs>
+                    <rect width="480" height="300" fill="url(#gVerve)"/>
+                    <rect x="115" y="75" width="250" height="150" rx="18" fill="#0D1117" stroke="#2DD4BF" stroke-width="1.5"/>
+                    <circle cx="160" cy="120" r="14" fill="#2DD4BF" fill-opacity="0.8"/>
+                    <circle cx="178" cy="120" r="14" fill="#D9FF54" fill-opacity="0.6"/>
+                    <rect x="146" y="172" width="120" height="8" rx="4" fill="#F5F4F0" fill-opacity="0.35"/>
+                    <rect x="146" y="190" width="76" height="8" rx="4" fill="#2DD4BF" fill-opacity="0.65"/>
+                  </svg>
+                </div>
+                <span class="project-card__badge">FINTECH UI · 2026</span>
+              </div>
+              <div class="project-card__body">
+                <div class="project-card__meta">
+                  <h3 class="project-card__title">Verve Treasury</h3>
+                  <span class="card-arrow" data-hover-arrow aria-hidden="true">↗</span>
+                </div>
+                <p class="project-card__desc">
+                  Sistem antarmuka keuangan generasi baru dengan respons hover elastis dan kejelasan data berkecepatan tinggi.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ARSITEKTUR TEKNOLOGI ==================== -->
+    <section class="tech section" id="teknologi">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">04 / ARSITEKTUR ANIMASI</span>
+          <h2 class="section-title" data-split-words>
+            Tiga Library Bekerja Harmonis dalam Satu Pipeline
+          </h2>
+        </div>
+
+        <div class="tech-grid" data-motion-grid>
+          <div class="card-slot" data-motion-card-slot>
+            <article class="tech-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <span class="tech-card__tag">01 · TIMELINE &amp; SCROLL</span>
+              <h3 class="tech-card__title">GSAP + ScrollTrigger</h3>
+              <p class="tech-card__desc">
+                Memecah setiap judul menjadi kata terbungkus masker (<code>overflow: hidden</code>) lalu mengangkatnya satu per satu saat memasuki viewport.
+              </p>
+              <pre class="code-snippet"><code>gsap.from(words, {
+  yPercent: 115,
+  opacity: 0,
+  stagger: 0.055,
+  scrollTrigger: { trigger }
+});</code></pre>
+            </article>
+          </div>
+
+          <div class="card-slot" data-motion-card-slot>
+            <article class="tech-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <span class="tech-card__tag">02 · SPRING &amp; GESTURE</span>
+              <h3 class="tech-card__title">Motion (motion.dev)</h3>
+              <p class="tech-card__desc">
+                Menggerakkan animasi masuk kartu dengan <code>inView()</code> + <code>stagger()</code> serta efek hover berbasis fisika pegas dengan <code>hover()</code>.
+              </p>
+              <pre class="code-snippet"><code>hover(card, (el) =&gt; {
+  animate(el, { y: -10, scale: 1.02 },
+    { type: "spring", stiffness: 360 });
+  return () =&gt; animate(el, { y: 0, scale: 1 });
+});</code></pre>
+            </article>
+          </div>
+
+          <div class="card-slot" data-motion-card-slot>
+            <article class="tech-card" data-motion-hover-card>
+              <div class="card-glow" aria-hidden="true"></div>
+              <span class="tech-card__tag">03 · SMOOTH SCROLL</span>
+              <h3 class="tech-card__title">Lenis Smooth Scroll</h3>
+              <p class="tech-card__desc">
+                Menghaluskan inersia scroll dan menyinkronkannya langsung ke <code>gsap.ticker</code> agar posisi ScrollTrigger selalu akurat tanpa jitter.
+              </p>
+              <pre class="code-snippet"><code>lenis.on("scroll", ScrollTrigger.update);
+gsap.ticker.add((t) =&gt; lenis.raf(t * 1000));
+gsap.ticker.lagSmoothing(0);</code></pre>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CTA / KONTAK ==================== -->
+    <section class="cta section" id="kontak">
+      <div class="container">
+        <div class="cta-box">
+          <span class="section-index">05 / KOLABORASI</span>
+          <h2 class="cta-box__title" data-split-words>
+            Siap Menghidupkan Website Anda dengan Animasi Kelas Studio?
+          </h2>
+          <p class="cta-box__desc">
+            Seluruh kode di halaman ini modular, ringan, dan siap dikembangkan lebih lanjut untuk proyek portfolio, produk SaaS, maupun agensi kreatif Anda.
+          </p>
+          <div class="cta-box__actions">
+            <a href="#top" class="btn btn--primary motion-btn" data-lenis-link>
+              <span>Kembali ke Atas</span>
+              <svg class="btn__icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 13V3M8 3L3.5 7.5M8 3L12.5 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+            <button type="button" class="btn btn--ghost motion-btn" id="replay-demo-btn">
+              <span>Ulangi Animasi Hero</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand__name">KINETA®</span>
+        <span class="footer-copy">Dibangun dengan GSAP + ScrollTrigger, Motion, dan Lenis.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#manifesto" data-lenis-link>Filosofi</a>
+        <a href="#layanan" data-lenis-link>Layanan</a>
+        <a href="#karya" data-lenis-link>Karya</a>
+        <a href="#teknologi" data-lenis-link>Teknologi</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Live Scroll Telemetry Pill -->
+  <aside class="telemetry-pill" aria-label="Status Lenis Scroll">
+    <span class="telemetry-pill__label">LENIS</span>
+    <span class="telemetry-pill__value" id="scroll-percent">0%</span>
+  </aside>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel" id="modal-panel">
+      <div class="modal-header">
+        <span class="modal-tag" id="modal-tag">PROJECT</span>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup modal">✕</button>
+      </div>
+      <h3 class="modal-title" id="modal-title">Judul Proyek</h3>
+      <p class="modal-desc" id="modal-desc">Deskripsi proyek.</p>
+      <div class="modal-meta" id="modal-meta"></div>
+    </div>
+  </div>
+
+  <!-- Official CDNs: Lenis + GSAP + ScrollTrigger -->
+  <script src="https://unpkg.com/lenis@1.3.29/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Main Application Script (loads Motion via dynamic ESM import so it works on both file:// and http://) -->
+  <script src="main.js"></script>
+</body>
+</html>
